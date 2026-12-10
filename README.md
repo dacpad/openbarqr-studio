@@ -8,10 +8,12 @@
 
 No sign-ups. No dynamic-QR paywalls. No server uploads.
 
-[[https://img.shields.io/badge/Live_App-openbarqr.dacpad.in-FF6A13?style=for-the-badge]](https://openbarqr.dacpad.in)
-[[https://img.shields.io/badge/License-MIT-CFF1DE?style=for-the-badge&labelColor=17171C]](LICENSE)
-[[https://img.shields.io/badge/PWA-Offline_Ready-E4DBFF?style=for-the-badge&labelColor=17171C]](https://openbarqr.dacpad.in)
-[[https://img.shields.io/badge/Privacy-100%25_Client--Side-17171C?style=for-the-badge]](https://openbarqr.dacpad.in)
+<p>
+  <a href="https://openbarqr.dacpad.in"><img src="https://img.shields.io/badge/Live_App-openbarqr.dacpad.in-FF6A13?style=for-the-badge" alt="Live Demo" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-CFF1DE?style=for-the-badge&labelColor=17171C" alt="MIT License" /></a>
+  <a href="https://openbarqr.dacpad.in"><img src="https://img.shields.io/badge/PWA-Offline_Ready-E4DBFF?style=for-the-badge&labelColor=17171C" alt="PWA Ready" /></a>
+  <a href="https://openbarqr.dacpad.in"><img src="https://img.shields.io/badge/Privacy-100%25_Client--Side-17171C?style=for-the-badge" alt="100% Client-Side" /></a>
+</p>
 
 [Launch App](https://openbarqr.dacpad.in) · [Report Bug](https://github.com/dacpad/openbarqr-studio/issues) · [Request Feature](https://github.com/dacpad/openbarqr-studio/issues)
 
@@ -95,3 +97,41 @@ openbarqr-studio/
     ├── bulk.js           # Bulk generator (CSV/TXT import, serials, ZIP & print)
     ├── scanner.js        # Webcam, drag-drop, Ctrl+V & technical URL flags
     └── app.js            # Navigation, typography polish & PWA registration
+```
+
+---
+
+## Run Locally
+
+No `npm install` or bundler needed:
+
+```bash
+git clone [https://github.com/dacpad/openbarqr-studio.git](https://github.com/dacpad/openbarqr-studio.git)
+cd openbarqr-studio
+```
+
+Open with **VS Code Live Server** or run any static server:
+
+```bash
+python3 -m http.server 5500
+```
+
+Then visit `http://localhost:5500`.
+
+---
+
+## Contributing
+
+Contributions, bug reports, and feature ideas are welcome! Feel free to open an issue or submit a pull request.
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+
+Built by **[DacPad](https://dacpad.in)** · If this tool helped you, consider giving it a ⭐ on GitHub!
+
+</div>
