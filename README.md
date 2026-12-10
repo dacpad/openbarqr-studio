@@ -3,7 +3,7 @@
 **100% Free, Open-Source & Client-Side QR Code, UPI Payment, 1D Barcode, Bulk Generator, and Private Browser Scanner.**
 
 🌐 **Live:** [openbarqr.dacpad.in](https://openbarqr.dacpad.in)  
-📦 **Repo:** [github.com/dacpad/free-bulk-barcode-qr-generator](https://github.com/dacpad/openbarqr-studio)
+📦 **Repo:** [github.com/dacpad/openbarqr-studio](https://github.com/dacpad/openbarqr-studio)
 
 ---
 
