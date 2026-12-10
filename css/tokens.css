@@ -1,0 +1,19 @@
+:root {
+  --primary: #17171C;
+  --accent: #FF6A13;
+  --canvas: #F6F2E9;
+  --surface: #FFD9C2;
+  --surface-alt: #FFFFFF;
+  --mint: #CFF1DE;
+  --lavender: #E4DBFF;
+  --body: #44444F;
+  --muted: #77737F;
+  --danger: #DC2626;
+  --danger-bg: #FEE2E2;
+  --shadow-ink: 4px 4px 0px 0px #17171C;
+  --shadow-ink-sm: 3px 3px 0px 0px #17171C;
+  --shadow-ink-xs: 2px 2px 0px 0px #17171C;
+  --shadow-orange: 3px 3px 0px 0px #FF6A13;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+}

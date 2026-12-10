@@ -1,0 +1,17 @@
+{
+  "name": "OpenBarQR Studio",
+  "short_name": "OpenBarQR",
+  "description": "100% free, open-source, client-side QR code, UPI QR, barcode, bulk generator & scanner.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F2E9",
+  "theme_color": "#17171C",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%2317171C'/%3E%3Crect x='96' y='96' width='128' height='128' rx='24' fill='none' stroke='%23FFFFFF' stroke-width='36'/%3E%3Crect x='144' y='144' width='32' height='32' fill='%23FF6A13'/%3E%3Crect x='96' y='272' width='56' height='56' rx='12' fill='%23FFFFFF'/%3E%3Crect x='176' y='272' width='56' height='56' rx='12' fill='%23FF6A13'/%3E%3Crect x='96' y='360' width='136' height='40' rx='12' fill='%23FFFFFF'/%3E%3Crect x='288' y='96' width='38' height='304' rx='12' fill='%23FFFFFF'/%3E%3Crect x='352' y='96' width='26' height='304' rx='10' fill='%23FF6A13'/%3E%3Crect x='400' y='96' width='32' height='304' rx='12' fill='%23FFFFFF'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

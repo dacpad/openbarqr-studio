@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenBarQR Studio — Free Open-Source Bulk Barcode, QR & UPI Generator</title>
+  <meta name="description" content="OpenBarQR Studio: 100% free, open-source, client-side QR code, UPI QR, vCard, 1D/2D barcode, bulk CSV/serial generator, and private browser scanner. No sign-up, no expiry.">
+  <link rel="canonical" href="https://openbarqr.dacpad.in/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#17171C">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://openbarqr.dacpad.in/">
+  <meta property="og:title" content="OpenBarQR Studio — Free Open-Source Bulk Barcode, QR & UPI Generator">
+  <meta property="og:description" content="Generate unlimited static QR codes, UPI payment QRs, vCards, 1D barcodes (CODE 128, EAN-13), bulk A4 print sheets, and scan codes privately in your browser.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OpenBarQR Studio",
+    "url": "https://openbarqr.dacpad.in/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free open-source client-side QR code, UPI QR, vCard, multi-format 1D barcode, bulk CSV/serial generator, and private browser scanner with no sign-up and no expiry."
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317171C'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3Crect x='9' y='9' width='2' height='2' fill='%23FF6A13'/%3E%3Crect x='6' y='17' width='3.5' height='3.5' rx='0.7' fill='%23FFFFFF'/%3E%3Crect x='11' y='17' width='3.5' height='3.5' rx='0.7' fill='%23FF6A13'/%3E%3Crect x='6' y='22.5' width='8.5' height='2.5' rx='0.7' fill='%23FFFFFF'/%3E%3Crect x='18' y='6' width='2.4' height='19' rx='0.7' fill='%23FFFFFF'/%3E%3Crect x='22' y='6' width='1.6' height='19' rx='0.6' fill='%23FF6A13'/%3E%3Crect x='25' y='6' width='2' height='19' rx='0.7' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header hide-on-print">
+    <div class="topbar">
+      <a href="./" class="brand" style="text-decoration:none;color:inherit;">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2.5" y="2.5" width="7.5" height="7.5" rx="1.5" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="5.2" y="5.2" width="2.1" height="2.1" fill="#FF6A13"/>
+            <rect x="2.5" y="13.5" width="3.2" height="3.2" rx="0.6" fill="#FFFFFF"/>
+            <rect x="7.2" y="13.5" width="3.2" height="3.2" rx="0.6" fill="#FF6A13"/>
+            <rect x="2.5" y="18.8" width="7.9" height="2.3" rx="0.6" fill="#FFFFFF"/>
+            <rect x="13.5" y="2.5" width="2.2" height="18.6" rx="0.6" fill="#FFFFFF"/>
+            <rect x="17.2" y="2.5" width="1.5" height="18.6" rx="0.5" fill="#FF6A13"/>
+            <rect x="20" y="2.5" width="1.8" height="18.6" rx="0.6" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">OpenBarQR Studio</h1>
+          <div class="brand-sub">by DacPad • Forever Free</div>
+        </div>
+      </a>
+
+      <nav class="nav-rail" aria-label="Workspace modes">
+        <button type="button" class="nav-pill active" data-target="view-qr">Single QR</button>
+        <button type="button" class="nav-pill" data-target="view-barcode">Single Barcode</button>
+        <button type="button" class="nav-pill" data-target="view-bulk">Bulk Studio</button>
+        <button type="button" class="nav-pill" data-target="view-scanner">Live Scanner</button>
+      </nav>
+
+      <div class="trust-badges">
+        <span class="badge badge-mint">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          Stays on your device
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="print-header">
+      <div>
+        <strong style="font-size:20px;font-family:var(--font-display);">OpenBarQR Studio</strong>
+        <div style="font-size:12px;color:#44444F;">Generated Print Sheet</div>
+      </div>
+      <div style="text-align:right;font-size:12px;color:#44444F;">
+        <div>openbarqr.dacpad.in</div>
+        <div>100% Free Open-Source Utility</div>
+      </div>
+    </div>
+
+    <!-- 1. SINGLE QR STUDIO -->
+    <section id="view-qr" class="view-section active">
+      <div class="bento-grid">
+        <div class="bento-stack hide-on-print">
+          <div class="card">
+            <div class="card-title">
+              <span>1. Choose QR Type</span>
+              <span class="badge badge-peach" style="font-size:11.5px;">Static • Never Expires</span>
+            </div>
+            <div class="chip-row" id="qrPresetChips">
+              <button type="button" class="chip active" data-preset="url">URL / Link</button>
+              <button type="button" class="chip" data-preset="upi">UPI Payment (India)</button>
+              <button type="button" class="chip" data-preset="wifi">Wi-Fi Login</button>
+              <button type="button" class="chip" data-preset="text">Plain Text</button>
+            </div>
+
+            <div id="qrPresetUrl" class="preset-panel">
+              <div class="field">
+                <label class="field-label" for="qrUrlInput">Website URL</label>
+                <input type="url" id="qrUrlInput" value="" placeholder="https://dacpad.in">
+              </div>
+            </div>
+
+            <div id="qrPresetUpi" class="preset-panel" style="display:none;">
+              <div class="row-2">
+                <div class="field">
+                  <label class="field-label" for="upiIdInput">UPI ID (VPA)</label>
+                  <input type="text" id="upiIdInput" placeholder="yourname@upi">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="upiNameInput">Payee Name</label>
+                  <input type="text" id="upiNameInput" placeholder="Your Name or Business">
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label class="field-label" for="upiAmountInput">Amount INR (optional)</label>
+                  <input type="number" id="upiAmountInput" min="0" step="0.01" placeholder="e.g. 500">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="upiNoteInput">Payment Note (optional)</label>
+                  <input type="text" id="upiNoteInput" placeholder="e.g. Shop Bill or Rent">
+                </div>
+              </div>
+            </div>
+
+            <div id="qrPresetWifi" class="preset-panel" style="display:none;">
+              <div class="row-3">
+                <div class="field">
+                  <label class="field-label" for="wifiSsidInput">Network Name (SSID)</label>
+                  <input type="text" id="wifiSsidInput" placeholder="MyHomeWiFi">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="wifiPassInput">Password</label>
+                  <input type="text" id="wifiPassInput" placeholder="••••••••">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="wifiEncInput">Security</label>
+                  <select id="wifiEncInput" data-custom-select>
+                    <option value="WPA">WPA/WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">Open (No Pass)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="qrPresetText" class="preset-panel" style="display:none;">
+              <div class="field">
+                <label class="field-label" for="qrTextInput">Text / Message</label>
+                <textarea id="qrTextInput" placeholder="Enter any text, phone number, or tracking note..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-peach">
+            <div class="card-title"><span>2. Design &amp; Logo</span></div>
+            <div class="row-2" style="margin-bottom:14px;">
+              <div class="field">
+                <label class="field-label" for="qrFgColor">Foreground Color</label>
+                <div class="color-pick">
+                  <input type="color" id="qrFgColor" value="#17171C">
+                  <span id="qrFgHex" style="font-weight:700;font-size:13px;">#17171C</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="qrBgColor">Background Color</label>
+                <div class="color-pick">
+                  <input type="color" id="qrBgColor" value="#FFFFFF">
+                  <span id="qrBgHex" style="font-weight:700;font-size:13px;">#FFFFFF</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="adv-panel">
+              <button type="button" class="adv-toggle-btn" aria-expanded="false">
+                <span>Advanced: Logo, Error Correction &amp; Size</span>
+                <span class="adv-toggle-pill">Open ▾</span>
+              </button>
+              <div class="adv-body">
+                <div class="row-2" style="margin-bottom:14px;">
+                  <div class="field">
+                    <label class="field-label" for="qrEccSelect">Error Correction</label>
+                    <select id="qrEccSelect" data-custom-select>
+                      <option value="M">Medium (15%)</option>
+                      <option value="Q">Quartile (25%)</option>
+                      <option value="H" selected>High (30% — Best for Logo)</option>
+                      <option value="L">Low (7%)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="qrSizeSelect">Export Size (px)</label>
+                    <select id="qrSizeSelect" data-custom-select>
+                      <option value="320">320 × 320 px</option>
+                      <option value="512" selected>512 × 512 px (HD)</option>
+                      <option value="1024">1024 × 1024 px (Print)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-label">
+                    <span>Center Logo (Optional)</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="clearQrLogoBtn">Remove Logo</button>
+                  </div>
+                  <label class="file-dropzone" for="qrLogoFile">
+                    <div class="file-dropzone-left">
+                      <div class="file-icon-pill">↑</div>
+                      <div>
+                        <div class="file-drop-title">Upload Brand Logo</div>
+                        <div class="file-drop-sub" id="qrLogoFileName">PNG, JPG or SVG (Max 2MB)</div>
+                      </div>
+                    </div>
+                    <span class="file-browse-pill">Choose File</span>
+                  </label>
+                  <input type="file" id="qrLogoFile" class="file-input-hidden" accept="image/*">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card stage-sticky">
+          <div class="card-title">
+            <span>Live QR Code Preview</span>
+            <span id="scanabilityBadge" class="badge badge-mint">Contrast OK • 16.8:1</span>
+          </div>
+          <div class="stage-box">
+            <div class="qr-preview-wrap" id="singleQrPreview"></div>
+            <div id="singleQrPayloadText" style="margin-top:12px;font-size:12px;color:var(--body);word-break:break-all;max-width:100%;"></div>
+          </div>
+          <div class="action-grid hide-on-print">
+            <button type="button" class="btn btn-primary" id="downloadSingleQrPng">Download PNG</button>
+            <button type="button" class="btn btn-secondary" id="downloadSingleQrSvg">Download SVG</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-full hide-on-print" id="printSingleQrBtn" style="margin-top:10px;">Print Sheet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SINGLE BARCODE STUDIO -->
+    <section id="view-barcode" class="view-section">
+      <div class="bento-grid">
+        <div class="bento-stack">
+          <div class="card hide-on-print">
+            <div class="card-title">
+              <span>Single Barcode</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="pasteSingleBarBtn">Paste</button>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label class="field-label" for="singleBarFormat">Barcode Format</label>
+                <select id="singleBarFormat" data-custom-select>
+                  <option value="CODE128" selected>CODE 128 (Logistics / General)</option>
+                  <option value="EAN13">EAN-13 (12 or 13 digits)</option>
+                  <option value="UPC">UPC-A (11 or 12 digits)</option>
+                  <option value="CODE39">CODE 39 (Inventory / Alphanumeric)</option>
+                  <option value="ITF14">ITF-14 (14 digits Carton)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="singleBarInput">Tracking ID / Code</label>
+                <input type="text" id="singleBarInput" placeholder="e.g. FMP123456789">
+              </div>
+            </div>
+            <div id="singleBarError" style="display:none;color:var(--danger);font-size:13px;font-weight:700;margin-bottom:10px;"></div>
+            <button type="button" class="btn btn-primary btn-full" id="saveSingleBarBtn">Save Barcode</button>
+          </div>
+
+          <div class="card card-lavender print-clean-card">
+            <div class="card-title hide-on-print">
+              <span>Saved Barcodes (<span id="savedBarCount">0</span>)</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-danger btn-sm" id="clearSingleBarBtn">Clear All</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="printSavedBarBtn">Print A4 Sheet</button>
+              </div>
+            </div>
+            <div id="savedBarList" class="codes-grid"></div>
+          </div>
+        </div>
+
+        <div class="card stage-sticky hide-on-print">
+          <div class="card-title"><span>Live Barcode Preview</span></div>
+          <div class="stage-box">
+            <div class="qr-preview-wrap">
+              <svg id="singleBarLiveSvg"></svg>
+            </div>
+          </div>
+          <div class="action-grid">
+            <button type="button" class="btn btn-primary" id="downloadSingleBarPng">Download PNG</button>
+            <button type="button" class="btn btn-secondary" id="downloadSingleBarSvg">Download SVG</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BULK STUDIO -->
+    <section id="view-bulk" class="view-section">
+      <div class="card hide-on-print" style="margin-bottom:20px;">
+        <div class="card-title">
+          <span>Bulk Studio (QR &amp; Barcode)</span>
+        </div>
+
+        <div class="row-2" style="margin-bottom:14px;">
+          <div class="field">
+            <label class="field-label" for="bulkFormatSelect">Format</label>
+            <select id="bulkFormatSelect" data-custom-select>
+              <option value="CODE128" selected>CODE 128 (Barcode)</option>
+              <option value="QR">QR Code</option>
+              <option value="EAN13">EAN-13 (Barcode)</option>
+              <option value="CODE39">CODE 39 (Barcode)</option>
+              <option value="ITF14">ITF-14 (Barcode)</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Or Upload CSV / TXT File</span></div>
+            <label class="file-dropzone" for="bulkCsvInput">
+              <div class="file-dropzone-left">
+                <div class="file-icon-pill">CSV</div>
+                <div>
+                  <div class="file-drop-title">Import Data List</div>
+                  <div class="file-drop-sub" id="bulkCsvFileName">First column .csv or .txt</div>
+                </div>
+              </div>
+              <span class="file-browse-pill">Choose File</span>
+            </label>
+            <input type="file" id="bulkCsvInput" class="file-input-hidden" accept=".csv,.txt">
+          </div>
+        </div>
+
+        <div class="adv-panel" style="margin-bottom:14px;">
+          <button type="button" class="adv-toggle-btn" aria-expanded="false">
+            <span>Auto-Generate Numbered Series (e.g. SKU-001 to SKU-020)</span>
+            <span class="adv-toggle-pill">Open ▾</span>
+          </button>
+          <div class="adv-body">
+            <div class="row-3" style="margin-bottom:12px;">
+              <div class="field">
+                <label class="field-label" for="serPrefix">Prefix (Optional)</label>
+                <input type="text" id="serPrefix" value="" placeholder="e.g. SKU- or BOX-">
+              </div>
+              <div class="field">
+                <label class="field-label" for="serStart">Start #</label>
+                <input type="number" id="serStart" value="1" min="0">
+              </div>
+              <div class="field">
+                <label class="field-label" for="serEnd">End #</label>
+                <input type="number" id="serEnd" value="12" min="1">
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="fillSerialBtn">Fill Serial Numbers</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="bulkTextInput">
+            <span>Enter Items (One per line)</span>
+            <span style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="pasteBulkBtn">Paste</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clearBulkBtn">Clear</button>
+            </span>
+          </label>
+          <textarea id="bulkTextInput" placeholder="FMP123456789&#10;https://dacpad.in&#10;SKU-001"></textarea>
+        </div>
+
+        <div class="action-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+          <button type="button" class="btn btn-primary" id="generateBulkBtn">Generate All</button>
+          <button type="button" class="btn btn-secondary" id="downloadBulkZipBtn">Download ZIP</button>
+          <button type="button" class="btn btn-secondary" id="printBulkBtn">Print A4 Sheet</button>
+        </div>
+      </div>
+
+      <div id="bulkOutputGrid" class="codes-grid"></div>
+    </section>
+
+    <!-- 4. LIVE CLIENT-SIDE SCANNER -->
+    <section id="view-scanner" class="view-section">
+      <div class="bento-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>Private Browser Scanner</span>
+            <span class="badge badge-mint">No Server Upload</span>
+          </div>
+          <div class="scanner-viewport" id="scannerViewport">
+            <video id="scanVideo" playsinline muted style="display:none;"></video>
+            <div id="scanPlaceholder" style="padding:20px;text-align:center;">
+              <div style="font-family:var(--font-display);font-weight:800;font-size:18px;margin-bottom:6px;">Camera Ready</div>
+              <div style="font-size:13px;color:#D1D5DB;">Start webcam or upload any QR / Barcode image</div>
+            </div>
+          </div>
+          <canvas id="scanCanvas" style="display:none;"></canvas>
+          <div class="action-grid" style="margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="startCamBtn">Start Camera</button>
+            <button type="button" class="btn btn-secondary" id="stopCamBtn">Stop Camera</button>
+          </div>
+        </div>
+
+        <div class="bento-stack">
+          <div class="card card-peach">
+            <div class="card-title"><span>Upload Image to Decode</span></div>
+            <div class="field">
+              <label class="file-dropzone" id="scanDropzone" for="scanImageInput">
+                <div class="file-dropzone-left">
+                  <div class="file-icon-pill">IMG</div>
+                  <div>
+                    <div class="file-drop-title">Choose Screenshot or Photo</div>
+                    <div class="file-drop-sub" id="scanImageFileName">Drop, paste (Ctrl+V) or choose image</div>
+                  </div>
+                </div>
+                <span class="file-browse-pill">Choose File</span>
+              </label>
+              <input type="file" id="scanImageInput" class="file-input-hidden" accept="image/*">
+            </div>
+            <p style="font-size:13px;color:var(--body);margin:8px 0 0;">100% private: decoded locally in your browser (jsQR, ZXing &amp; BarcodeDetector).</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span id="scanCardTitle">Decoded Result</span></div>
+            <div id="scanResultEmpty" style="color:var(--muted);font-size:14px;">No code scanned yet. Point your camera or upload an image.</div>
+            <div id="scanResultBox" class="scan-result-box" style="display:none;">
+              <div style="font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:4px;" id="scanResultType">QR CODE</div>
+              <div id="scanResultText" style="font-weight:700;font-size:15px;"></div>
+              <div id="scanDisclaimer" style="font-size:12px;color:var(--body);margin-top:8px;"></div>
+              <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="copyScanBtn">Copy Result</button>
+                <a id="openScanLink" class="btn btn-secondary btn-sm" href="#view-scanner" target="_blank" rel="noopener noreferrer" style="display:none;">Open Link</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hide-on-print" style="margin-top:32px;" aria-label="Frequently Asked Questions">
+      <div class="card-title"><span>Frequently Asked Questions</span></div>
+      <div style="display:grid;gap:10px;">
+        <details class="adv-panel">
+          <summary class="adv-toggle-btn"><span>Do these QR codes ever expire or require a subscription?</span><span class="adv-toggle-pill">+</span></summary>
+          <div class="adv-body" style="display:block;font-size:14px;color:var(--body);">No. Every QR code and barcode generated in OpenBarQR Studio is 100% static and stored directly in the image pattern—no trials, no scan limits, and no account required.</div>
+        </details>
+        <details class="adv-panel">
+          <summary class="adv-toggle-btn"><span>Is my data or scanned image uploaded to any server?</span><span class="adv-toggle-pill">+</span></summary>
+          <div class="adv-body" style="display:block;font-size:14px;color:var(--body);">Never. Generation, bulk ZIP packaging, and camera/image scanning run 100% locally inside your browser using JavaScript.</div>
+        </details>
+        <details class="adv-panel">
+          <summary class="adv-toggle-btn"><span>What QR and 1D barcode formats are supported?</span><span class="adv-toggle-pill">+</span></summary>
+          <div class="adv-body" style="display:block;font-size:14px;color:var(--body);">Single QR supports Website URLs, India UPI Payment (<code>upi://pay</code>), Wi-Fi Login, Contact (vCard 3.0), and Plain Text. Barcodes support CODE 128, EAN-13, UPC-A, CODE 39, and ITF-14 with PNG, SVG, and A4 print export.</div>
+        </details>
+        <details class="adv-panel">
+          <summary class="adv-toggle-btn"><span>How can I generate bulk QR codes or shipping barcodes from Excel/CSV?</span><span class="adv-toggle-pill">+</span></summary>
+          <div class="adv-body" style="display:block;font-size:14px;color:var(--body);">Open the Bulk Studio tab, upload a <code>.csv</code> or <code>.txt</code> file (or use the Auto-Generate Numbered Series tool for up to 200 items), then export everything as a ZIP archive or A4 print sheet.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer hide-on-print">
+    <div class="footer-pill">Built by <strong>DacPad</strong></div>
+    <div class="footer-links">
+      <a href="https://instagram.com/dacpad.in" target="_blank" rel="noopener noreferrer">Instagram @dacpad.in</a>
+      <a href="https://github.com/dacpad/free-bulk-barcode-qr-generator" target="_blank" rel="noopener noreferrer">GitHub • OpenBarQR Studio</a>
+    </div>
+    <p class="footer-note">Everything runs 100% inside your browser — nothing is uploaded or saved on any server.</p>
+  </footer>
+
+  <div id="confirmModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h3 id="confirmModalTitle" style="margin:0 0 8px;font-family:var(--font-display);font-size:19px;">Confirm Action</h3>
+      <p id="confirmModalMsg" style="margin:0 0 18px;font-size:14px;color:var(--body);"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmOkBtn">Yes, Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/barcode.js"></script>
+  <script src="js/bulk.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
