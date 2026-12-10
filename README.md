@@ -15,7 +15,7 @@ No sign-ups. No dynamic-QR paywalls. No server uploads.
   <a href="https://openbarqr.dacpad.in"><img src="https://img.shields.io/badge/Privacy-100%25_Client--Side-17171C?style=for-the-badge" alt="100% Client-Side" /></a>
 </p>
 
-[Launch App](https://openbarqr.dacpad.in) · [Report Bug](https://github.com/dacpad/openbarqr-studio/issues) · [Request Feature](https://github.com/dacpad/openbarqr-studio/issues)
+[Open Studio](https://openbarqr.dacpad.in) · [Report Bug](https://github.com/dacpad/openbarqr-studio/issues) · [Request Feature](https://github.com/dacpad/openbarqr-studio/issues)
 
 <br />
 
